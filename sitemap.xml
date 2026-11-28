@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+	<urlset xmlns="http://www.google.com/schemas/sitemap/0.84" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+		<url>
+			<loc>http://tigersurfview.com/</loc>
+			<changefreq>always</changefreq>
+		</url>
+
+		<url>
+			<loc>http://tigersurfview.com/#main</loc>
+			<changefreq>always</changefreq>
+		</url>
+
+		<url>
+			<loc>http://tigersurfview.com/index.html</loc>
+			<changefreq>always</changefreq>
+		</url>
+
+		<url>
+			<loc>http://tigersurfview.com/#rooms</loc>
+			<changefreq>always</changefreq>
+		</url>
+
+		<url>
+			<loc>http://tigersurfview.com/#amenities</loc>
+			<changefreq>always</changefreq>
+		</url>
+
+		<url>
+			<loc>http://tigersurfview.com/#gallery</loc>
+			<changefreq>always</changefreq>
+		</url>
+
+		<url>
+			<loc>http://tigersurfview.com/#dining</loc>
+			<changefreq>always</changefreq>
+		</url>
+
+		<url>
+			<loc>http://tigersurfview.com/#reviews</loc>
+			<changefreq>always</changefreq>
+		</url>
+
+		<url>
+			<loc>http://tigersurfview.com/#contact</loc>
+			<changefreq>always</changefreq>
+		</url>
+
+		<url>
+			<loc>http://tigersurfview.com/mailto:tigersurfview.dev@gmail.com</loc>
+			<changefreq>always</changefreq>
+		</url>
+
+		<url>
+			<loc>http://tigersurfview.com/tel:+9609908989</loc>
+			<changefreq>always</changefreq>
+		</url>
+
+	</urlset>
+

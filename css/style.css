@@ -1,5 +1,5 @@
 /* ============================================================
-   HAVEN — Boutique Hotel & Resort
+   TIGER SURF VIEW — Guesthouse
    Palette : warm sand ground + deep aubergine + honey-amber
    Fonts   : Fraunces (display serif) + Jost (body sans)
    ============================================================ */
@@ -180,7 +180,6 @@ section[id] {
   margin-bottom: clamp(2rem, 4vw, 3.2rem);
 }
 .section-head-note {
-  max-width: 34ch;
   color: var(--taupe);
   margin: 0;
 }
@@ -827,10 +826,12 @@ section[id] {
 .gallery-item {
   display: block;
   width: 100%;
+  height: 300px;
   margin: 0 0 1.1rem;
   padding: 0;
   border: 0;
   cursor: pointer;
+  object-fit: fill;
   break-inside: avoid;
   position: relative;
   border-radius: var(--radius-lg);
@@ -840,7 +841,8 @@ section[id] {
 }
 .gallery-item img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   transition: transform 0.5s var(--ease);
 }
 .gallery-item:hover img {
@@ -1618,5 +1620,120 @@ section[id] {
   }
   .section-head {
     margin-bottom: 2rem;
+  }
+}
+
+/* Progress indicator for the swipeable photo gallery */
+
+.gallery-progress {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  margin: 14px 0 0;
+}
+.gallery-progress-segment {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 4px;
+  border: 0;
+  border-radius: 99px;
+  background: #e53935;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+.gallery-progress-segment.is-active {
+  background: var(--amber-dark, #9b713e);
+}
+@media (max-width: 560px) {
+  .gallery-progress {
+    gap: 4px;
+    margin-top: 10px;
+  }
+  .gallery-progress-segment {
+    height: 3px;
+  }
+}
+
+/* Swipeable photo gallery */
+#gallery .gallery-carousel {
+  position: relative;
+}
+#gallery #galleryGrid {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px 18px;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(190, 151, 91, 0.75) transparent;
+}
+#gallery #galleryGrid .gallery-item {
+  flex: 0 0 clamp(250px, 34vw, 410px);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+#gallery #galleryGrid::-webkit-scrollbar {
+  height: 6px;
+}
+#gallery #galleryGrid::-webkit-scrollbar-thumb {
+  background: rgba(190, 151, 91, 0.75);
+  border-radius: 99px;
+}
+#gallery .gallery-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-shrink: 0;
+}
+#gallery .gallery-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+#gallery .gallery-arrow:hover {
+  background: #c49a5a;
+  color: #171717;
+}
+#gallery .gallery-arrow:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+#gallery .gallery-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+@media (max-width: 600px) {
+  #gallery #galleryGrid {
+    gap: 12px;
+    margin-right: -12px;
+    padding-right: 12px;
+  }
+  #gallery #galleryGrid .gallery-item {
+    flex-basis: 82%;
+  }
+  #gallery .gallery-arrow {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #gallery #galleryGrid {
+    scroll-behavior: auto;
   }
 }

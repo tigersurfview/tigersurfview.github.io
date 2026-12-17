@@ -12,11 +12,9 @@
   function initHeader() {
     var header = document.getElementById("siteHeader");
     if (!header) return;
-
     var toggle = function () {
       header.classList.toggle("scrolled", window.scrollY > 40);
     };
-
     toggle();
     window.addEventListener("scroll", toggle, { passive: true });
   }
@@ -115,7 +113,6 @@
   function wireForm(formId, noteId, message) {
     var form = document.getElementById(formId);
     var note = document.getElementById(noteId);
-
     if (!form) return;
 
     form.addEventListener("submit", function (e) {
@@ -188,10 +185,9 @@
 
     function go(i) {
       index = Math.max(0, Math.min(i, maxIndex()));
-
       var target = cards[index];
-      track.style.transform = "translateX(" + -target.offsetLeft + "px)";
 
+      track.style.transform = "translateX(" + -target.offsetLeft + "px)";
       updateDots();
     }
 
@@ -271,36 +267,6 @@
 
     if (!items.length) return;
 
-    function updateProgress() {
-      var viewportLeft = viewport.getBoundingClientRect().left;
-      var closestIndex = 0;
-      var smallestDistance = Infinity;
-
-      items.forEach(function (item, index) {
-        var distance = Math.abs(
-          item.getBoundingClientRect().left - viewportLeft,
-        );
-
-        if (distance < smallestDistance) {
-          smallestDistance = distance;
-          closestIndex = index;
-        }
-      });
-
-      currentIndex = closestIndex;
-
-      segments.forEach(function (segment, index) {
-        segment.classList.toggle("is-active", index === currentIndex);
-      });
-
-      progress.setAttribute("aria-valuenow", String(currentIndex + 1));
-
-      progress.setAttribute(
-        "aria-valuetext",
-        "Photo " + (currentIndex + 1) + " of " + items.length,
-      );
-    }
-
     function stepSize() {
       var first = items[0];
       var styles = window.getComputedStyle(track);
@@ -312,13 +278,8 @@
     function updateControls() {
       var maxScroll = viewport.scrollWidth - viewport.clientWidth;
 
-      if (prev) {
-        prev.disabled = viewport.scrollLeft <= 2;
-      }
-
-      if (next) {
-        next.disabled = viewport.scrollLeft >= maxScroll - 2;
-      }
+      if (prev) prev.disabled = viewport.scrollLeft <= 2;
+      if (next) next.disabled = viewport.scrollLeft >= maxScroll - 2;
     }
 
     if (prev) {
@@ -339,22 +300,13 @@
       });
     }
 
-    viewport.addEventListener(
-      "scroll",
-      function () {
-        updateControls();
-        updateProgress();
-      },
-      { passive: true },
-    );
-
-    window.addEventListener("resize", function () {
-      updateControls();
-      updateProgress();
+    viewport.addEventListener("scroll", updateControls, {
+      passive: true,
     });
 
+    window.addEventListener("resize", updateControls);
+
     updateControls();
-    updateProgress();
   }
 
   /* ---------- gallery lightbox ---------- */
@@ -384,7 +336,6 @@
       img.src = el.getAttribute("data-full");
 
       var c = el.getAttribute("data-caption") || "";
-
       img.alt = c;
 
       if (cap) cap.textContent = c;
@@ -427,9 +378,7 @@
       });
     });
 
-    if (closeBtn) {
-      closeBtn.addEventListener("click", close);
-    }
+    if (closeBtn) closeBtn.addEventListener("click", close);
 
     if (nextBtn) {
       nextBtn.addEventListener("click", function () {
